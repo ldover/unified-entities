@@ -4,7 +4,7 @@ import { parseLinks, type EntityLink } from './index.js'
 import { nameFromContentHeading, timestamp } from './util.js'
 
 
-export type EntityKind = Self | Collection | Space | Note | Log | Image | Idea | Task | Issue | Highlight |
+export type EntityKind = Self | Collection | Pile | Desk | Space | Note | Log | Image | Idea | Task | Issue | Highlight |
                          AIChat | AIPrompt | AIResponse | Person | Song | Audio | Playlist | Document
 
 
@@ -22,6 +22,8 @@ export const KINDS = [
   'session',
   'goal',
   'collection',
+  'pile',
+  'desk',
   'project',
   'space',
   'book',
@@ -127,6 +129,8 @@ const drafts = new Set([
   'issue',
   'concept',
   'collection',
+  'pile',
+  'desk',
   'review',
   'project',
   'space',
@@ -404,6 +408,14 @@ export interface Self extends BaseEntity {
 
 export interface Collection extends BaseEntity {
   kind: 'collection'
+}
+
+export interface Pile extends BaseEntity {
+  kind: 'pile'
+}
+
+export interface Desk extends BaseEntity {
+  kind: 'desk'
 }
 
 export interface Space extends BaseEntity {

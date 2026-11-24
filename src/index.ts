@@ -47,6 +47,8 @@ export type {
   Self,
   Space,
   Collection,
+  Pile,
+  Desk,
   Note,
   Log,
   Image,
