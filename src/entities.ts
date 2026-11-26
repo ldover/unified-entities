@@ -5,7 +5,7 @@ import { nameFromContentHeading, timestamp } from './util.js'
 
 
 export type EntityKind = Self | Collection | Pile | Desk | Space | Note | Log | Image | Idea | Task | Issue | Highlight |
-                         AIChat | AIPrompt | AIResponse | Person | Song | Audio | Playlist | Document
+                         AIChat | AIPrompt | AIResponse | Person | Song | Audio | Playlist | Document | Notebook | Page
 
 
              
@@ -27,6 +27,8 @@ export const KINDS = [
   'project',
   'space',
   'book',
+  'notebook',
+  'page',
   'highlight',
   'article',
   'document',
@@ -216,12 +218,12 @@ const buildRelationFromEntity = (parent: Entity, props = {}): ParentRelation => 
 }
 
 const normalizeParentRelations = (initial: any): ParentRelation[] => {
-  if (typeof initial === 'object') {
+  if (initial && typeof initial === 'object') {
     return Object.entries(initial).map(([id, value]: [string, any]) => ({
       id,
-      created_at: initial.created_at || null,
-      updated_at: initial.updated_at || null,
-      properties: value && value.properties ? clone(value.properties) : {},
+      created_at: value?.created_at ?? null,
+      updated_at: value?.updated_at ?? null,
+      properties: clone(value?.props ?? value?.properties),
       target: null
     }))
   }
@@ -267,6 +269,16 @@ export interface Concept extends BaseEntity {
 
 export interface Note extends BaseEntity {
   kind: 'note'
+}
+
+export interface Notebook extends BaseEntity {
+  kind: 'notebook'
+  // Original committed page slots, independent of the current children.
+  size: number | null
+}
+
+export interface Page extends BaseEntity {
+  kind: 'page'
 }
 
 export interface Idea extends BaseEntity, Completable {
@@ -989,6 +1001,10 @@ const kindProps = (() => {
     book: () => ({
       src: null,
       mime_type: null,
+    }),
+    notebook: () => ({
+      ...renderableProps(),
+      size: null,
     }),
     log: () => ({
       ...renderableProps(),

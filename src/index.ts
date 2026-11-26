@@ -49,6 +49,8 @@ export type {
   Collection,
   Pile,
   Desk,
+  Notebook,
+  Page,
   Note,
   Log,
   Image,
